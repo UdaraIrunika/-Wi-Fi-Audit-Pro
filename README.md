@@ -513,7 +513,7 @@ This tool was created with security education and ethical hacking in mind. Thank
 For issues, questions, or suggestions:
 - **Documentation:** See `/docs` directory
 - **Issues:** GitHub Issues (authorized access only)
-- **Email:** support@wifi-audit.local
+- **Email:** uiindustryprivetlimited@gmail.com
 
 ---
 
