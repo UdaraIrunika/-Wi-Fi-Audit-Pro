@@ -498,7 +498,7 @@ Contributions are welcome! Please ensure:
 5. Tests included for new features
 
 ### Reporting Security Issues
-Please do not open public issues for security vulnerabilities. Email: security@wifi-audit.local
+Please do not open public issues for security vulnerabilities. Email: uiindustryprivetlimited@gmail.com
 
 ---
 
