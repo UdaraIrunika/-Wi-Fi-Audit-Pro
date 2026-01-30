@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Security Audit - Legal & Ethical Tool</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🔒</span>
+                <span class="logo-text">Wi-Fi Audit Pro</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#scanner" class="nav-link">Scanner</a></li>
+                <li><a href="#port-scan" class="nav-link">Port Scan</a></li>
+                <li><a href="#password" class="nav-link">Password</a></li>
+                <li><a href="education.html" class="nav-link">Learn</a></li>
+                <li><a href="#reports" class="nav-link">Reports</a></li>
+                <li id="adminNavItem" style="display: none;"><a href="#admin" class="nav-link admin-link">⚙️ Admin</a></li>
+                <li><a href="#profile" class="nav-link user-profile">
+                    <span id="username">Profile</span>
+                </a></li>
+                <li><a href="#" onclick="logout()" class="nav-link logout-btn">Logout</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-card">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="tab-content active">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="loginUsername">Username or Email</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username or email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+                <button type="button" class="btn btn-primary btn-block" onclick="handleLogin()">Login</button>
+                <p class="form-help">Legal & Ethical Security Auditing Only</p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="tab-content">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create password" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPasswordConfirm">Confirm Password</label>
+                    <input type="password" id="regPasswordConfirm" placeholder="Confirm password" required>
+                </div>
+                <button type="button" class="btn btn-primary btn-block" onclick="handleRegister()">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content" style="display: none;">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h1>Security Dashboard</h1>
+                
+                <!-- Ethical Disclaimer Banner -->
+                <div class="alert alert-warning">
+                    <strong>⚠️ Legal & Ethical Notice:</strong>
+                    This application is designed for authorized security testing ONLY. 
+                    Unauthorized access, scanning, or attacks are ILLEGAL. 
+                    You must have explicit permission before scanning any network or system.
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3>Total Scans</h3>
+                            <p class="stat-number" id="totalScans">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-content">
+                            <h3>Networks Found</h3>
+                            <p class="stat-number" id="networksFound">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-content">
+                            <h3>Issues Found</h3>
+                            <p class="stat-number critical" id="issuesFound">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3>Reports Generated</h3>
+                            <p class="stat-number" id="reportsGenerated">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <h2>Recent Scans</h2>
+                    <div id="recentScans" class="scans-list">
+                        <p class="text-muted">No scans yet. Start a new scan to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wi-Fi Scanner Section -->
+        <section id="scanner" class="section">
+            <div class="container">
+                <h1>Wi-Fi Network Scanner</h1>
+                <p class="section-desc">Scan and analyze Wi-Fi networks in your environment</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2>Start Scan</h2>
+                        
+                        <!-- Authorization Notice -->
+                        <div class="alert alert-info">
+                            <strong>📋 Authorization Required:</strong>
+                            Ensure you have permission to scan these networks.
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="wifiAuth" required>
+                                I have permission to scan this network
+                            </label>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="startWiFiScan()">
+                            <span class="spinner" id="wifiSpinner" style="display: none;"></span>
+                            Start Wi-Fi Scan
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Scan Status</h2>
+                        <div id="wifiStatus" class="status-display">
+                            <p>Ready to scan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scan Results -->
+                <div class="card" id="wifiResults" style="display: none;">
+                    <h2>Detected Networks</h2>
+                    <div id="networksList" class="networks-list">
+                        <!-- Networks will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Port Scanner Section -->
+        <section id="port-scan" class="section">
+            <div class="container">
+                <h1>Port Scanner</h1>
+                <p class="section-desc">Scan for open ports on authorized hosts</p>
+
+                <div class="alert alert-critical">
+                    <strong>⚠️ Legal Warning:</strong>
+                    Only scan systems you own or have explicit written permission to test.
+                    Unauthorized port scanning may violate laws in your jurisdiction.
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2>Configure Scan</h2>
+                        
+                        <div class="form-group">
+                            <label for="targetHost">Target IP or Hostname</label>
+                            <input type="text" id="targetHost" placeholder="e.g., 192.168.1.1 or example.com">
+                            <small>Only scan authorized targets!</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="portAuth" required>
+                                I have authorization to scan this target
+                            </label>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="startPortScan()">
+                            <span class="spinner" id="portSpinner" style="display: none;"></span>
+                            Start Port Scan
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Common Ports</h2>
+                        <table class="ports-table">
+                            <tr>
+                                <th>Port</th>
+                                <th>Service</th>
+                                <th>Risk</th>
+                            </tr>
+                            <tr>
+                                <td>21</td>
+                                <td>FTP</td>
+                                <td><span class="risk-badge risk-critical">Critical</span></td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td>SSH</td>
+                                <td><span class="risk-badge risk-medium">Medium</span></td>
+                            </tr>
+                            <tr>
+                                <td>80, 443</td>
+                                <td>HTTP/HTTPS</td>
+                                <td><span class="risk-badge risk-medium">Medium</span></td>
+                            </tr>
+                            <tr>
+                                <td>3306</td>
+                                <td>MySQL</td>
+                                <td><span class="risk-badge risk-critical">Critical</span></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Port Results -->
+                <div class="card" id="portResults" style="display: none;">
+                    <h2>Port Scan Results</h2>
+                    <div id="portsList" class="ports-list">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Password Analyzer Section -->
+        <section id="password" class="section">
+            <div class="container">
+                <h1>Password Security Analyzer</h1>
+                <p class="section-desc">Check password strength and get recommendations</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2>Password Strength Checker</h2>
+                        
+                        <div class="form-group">
+                            <label for="passwordInput">Enter Password</label>
+                            <input type="password" id="passwordInput" placeholder="Enter password to analyze">
+                            <small>⚠️ Password is not stored or transmitted.</small>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="analyzePassword()">Analyze Password</button>
+                    </div>
+
+                    <div class="card" id="passwordAnalysis" style="display: none;">
+                        <h2>Analysis Results</h2>
+                        <div id="analysisContent">
+                            <!-- Results will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Tips -->
+                <div class="grid grid-1">
+                    <div class="card">
+                        <h2>Password Security Tips</h2>
+                        <ul class="tips-list">
+                            <li><strong>Length:</strong> Use at least 16 characters</li>
+                            <li><strong>Complexity:</strong> Mix uppercase, lowercase, numbers, special chars</li>
+                            <li><strong>Uniqueness:</strong> Never reuse passwords across accounts</li>
+                            <li><strong>Passphrases:</strong> Consider using memorable phrases with numbers</li>
+                            <li><strong>2FA:</strong> Always enable two-factor authentication</li>
+                            <li><strong>Manager:</strong> Use a password manager for storage</li>
+                            <li><strong>Change:</strong> Update passwords if compromised</li>
+                            <li><strong>Backup:</strong> Never share passwords via email or chat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educational Section -->
+        <section id="education" class="section">
+            <div class="container">
+                <h1>Wi-Fi Security Education</h1>
+                <p class="section-desc">Learn about Wi-Fi security concepts and best practices</p>
+
+                <div class="grid grid-1">
+                    <div class="card">
+                        <h2>Understanding Wi-Fi Encryption</h2>
+                        <div class="education-content">
+                            <h3>Encryption Standards</h3>
+                            <div class="encryption-comparison">
+                                <div class="enc-item critical">
+                                    <h4>OPEN</h4>
+                                    <p>No encryption. Data transmitted in plain text. <strong>NEVER USE</strong></p>
+                                </div>
+                                <div class="enc-item critical">
+                                    <h4>WEP</h4>
+                                    <p>Deprecated. Can be cracked in minutes. <strong>AVOID</strong></p>
+                                </div>
+                                <div class="enc-item warning">
+                                    <h4>WPA</h4>
+                                    <p>Legacy. Has known vulnerabilities. Consider upgrading.</p>
+                                </div>
+                                <div class="enc-item good">
+                                    <h4>WPA2</h4>
+                                    <p>Current standard. Strong encryption. Use with strong passwords.</p>
+                                </div>
+                                <div class="enc-item excellent">
+                                    <h4>WPA3</h4>
+                                    <p>Latest standard. Enhanced security. Recommended for new networks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Common Wi-Fi Attack Vectors (Educational)</h2>
+                        <div class="education-content">
+                            <h3>How Attacks Work (Theory Only)</h3>
+                            <div class="attack-flow">
+                                <div class="flow-step">
+                                    <span class="step-num">1</span>
+                                    <h4>Reconnaissance</h4>
+                                    <p>Attacker scans for available networks and gathers information about security protocols used.</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-num">2</span>
+                                    <h4>Targeting</h4>
+                                    <p>Identifies weaknesses like weak encryption (WEP), no encryption, or known vulnerabilities.</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-num">3</span>
+                                    <h4>Exploitation</h4>
+                                    <p>Attempts to gain access through weak passwords, outdated protocols, or firmware vulnerabilities.</p>
+                                </div>
+                                <div class="flow-step">
+                                    <span class="step-num">4</span>
+                                    <h4>Interception</h4>
+                                    <p>Once connected, attacker can intercept unencrypted traffic or perform man-in-the-middle attacks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Security Best Practices</h2>
+                        <div class="education-content">
+                            <ul class="best-practices">
+                                <li>✅ Use WPA3 or minimum WPA2 encryption</li>
+                                <li>✅ Disable WPS (Wi-Fi Protected Setup)</li>
+                                <li>✅ Use strong, unique passwords (20+ characters)</li>
+                                <li>✅ Change default router passwords</li>
+                                <li>✅ Update router firmware regularly</li>
+                                <li>✅ Hide SSID if possible (defense in depth)</li>
+                                <li>✅ Enable firewall on router</li>
+                                <li>✅ Use separate guest network for visitors</li>
+                                <li>✅ Disable remote management features</li>
+                                <li>✅ Monitor connected devices regularly</li>
+                                <li>✅ Use VPN for sensitive activities</li>
+                                <li>✅ Conduct regular security audits</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="section">
+            <div class="container">
+                <h1>Security Audit Reports</h1>
+                <p class="section-desc">Generate and manage comprehensive security reports</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2>Generate Report</h2>
+                        
+                        <div class="form-group">
+                            <label for="reportScan">Select Scan</label>
+                            <select id="reportScan">
+                                <option value="">Choose a scan...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType">
+                                <option value="detailed">Detailed</option>
+                                <option value="executive_summary">Executive Summary</option>
+                                <option value="technical">Technical</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orgName">Organization Name</label>
+                            <input type="text" id="orgName" placeholder="Your organization">
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="generateReport()">
+                            <span class="spinner" id="reportSpinner" style="display: none;"></span>
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Report Information</h2>
+                        <div class="alert alert-info">
+                            <p>Reports include:</p>
+                            <ul>
+                                <li>Scan summary and findings</li>
+                                <li>Risk assessment and ratings</li>
+                                <li>Detailed recommendations</li>
+                                <li>Best practices guide</li>
+                                <li>Compliance notes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports List -->
+                <div class="card" id="reportsList">
+                    <h2>Generated Reports</h2>
+                    <div id="reportsListContent">
+                        <p class="text-muted">No reports generated yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="container">
+                <h1>Account Settings</h1>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2>User Information</h2>
+                        <div id="userInfo">
+                            <!-- User info will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Change Password</h2>
+                        
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="changePassword()">Update Password</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section id="admin" class="section">
+            <div class="container">
+                <h1>🛡️ Admin Control Panel</h1>
+                
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" onclick="switchAdminTab('dashboard')">Dashboard</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('users')">Users</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('logs')">Activity Logs</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('settings')">System Settings</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('security')">Security</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('invitations')">👥 Invite Admins</button>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div id="admin-dashboard" class="admin-tab-content active">
+                    <div class="admin-grid-4">
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon">👥</div>
+                            <div class="admin-stat-label">Total Users</div>
+                            <div class="admin-stat-value" id="totalUsers">0</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon">📡</div>
+                            <div class="admin-stat-label">Total Scans</div>
+                            <div class="admin-stat-value" id="totalScans">0</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon">🔍</div>
+                            <div class="admin-stat-label">Active Sessions</div>
+                            <div class="admin-stat-value" id="activeSessions">0</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon">⚠️</div>
+                            <div class="admin-stat-label">Security Alerts</div>
+                            <div class="admin-stat-value" id="securityAlerts">0</div>
+                        </div>
+                    </div>
+
+                    <div class="admin-grid-2" style="margin-top: 2rem;">
+                        <div class="admin-card">
+                            <h3>System Status</h3>
+                            <div class="admin-status-item">
+                                <span>Database Connection:</span>
+                                <span class="status-badge status-online">● Online</span>
+                            </div>
+                            <div class="admin-status-item">
+                                <span>API Server:</span>
+                                <span class="status-badge status-online">● Online</span>
+                            </div>
+                            <div class="admin-status-item">
+                                <span>Storage:</span>
+                                <span class="status-badge status-online">● Healthy</span>
+                            </div>
+                            <div class="admin-status-item">
+                                <span>Last Backup:</span>
+                                <span id="lastBackup">Never</span>
+                            </div>
+                        </div>
+
+                        <div class="admin-card">
+                            <h3>Recent Activity</h3>
+                            <div id="recentActivity">
+                                <div class="activity-item">
+                                    <div class="activity-time">Just now</div>
+                                    <div class="activity-text">System initialized</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Tab -->
+                <div id="admin-users" class="admin-tab-content" style="display: none;">
+                    <div class="admin-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3>User Management</h3>
+                            <button class="admin-btn admin-btn-primary" onclick="exportUsers()">📥 Export Users</button>
+                        </div>
+                        
+                        <div class="admin-search">
+                            <input type="text" id="userSearch" placeholder="Search users..." onkeyup="filterUsers()">
+                        </div>
+
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Scans</th>
+                                        <th>Joined</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersList">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 2rem;">Loading users...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Logs Tab -->
+                <div id="admin-logs" class="admin-tab-content" style="display: none;">
+                    <div class="admin-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3>Activity Logs</h3>
+                            <button class="admin-btn admin-btn-secondary" onclick="clearLogs()">🗑️ Clear Logs</button>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <label>Filter by Type:</label>
+                                <select id="logFilter" onchange="filterLogs()">
+                                    <option value="">All Events</option>
+                                    <option value="login">Login</option>
+                                    <option value="scan">Scan</option>
+                                    <option value="error">Error</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-logs-container" id="adminLogs">
+                            <div class="admin-log-item">
+                                <div class="log-time">--:--:--</div>
+                                <div class="log-type">system</div>
+                                <div class="log-message">No logs available</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="admin-settings" class="admin-tab-content" style="display: none;">
+                    <div class="admin-card">
+                        <h3>System Settings</h3>
+                        
+                        <div class="admin-setting-group">
+                            <label>Application Name</label>
+                            <input type="text" value="Wi-Fi Security Audit" class="admin-input">
+                        </div>
+
+                        <div class="admin-setting-group">
+                            <label>Max Scans per User (Daily)</label>
+                            <input type="number" value="10" class="admin-input">
+                        </div>
+
+                        <div class="admin-setting-group">
+                            <label>Session Timeout (minutes)</label>
+                            <input type="number" value="30" class="admin-input">
+                        </div>
+
+                        <div class="admin-setting-group">
+                            <label>
+                                <input type="checkbox" checked> Enable User Registration
+                            </label>
+                        </div>
+
+                        <div class="admin-setting-group">
+                            <label>
+                                <input type="checkbox" checked> Enable Scan Reports
+                            </label>
+                        </div>
+
+                        <div class="admin-setting-group">
+                            <label>
+                                <input type="checkbox" checked> Email Notifications
+                            </label>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                            <button class="admin-btn admin-btn-primary" onclick="saveSettings()">✓ Save Settings</button>
+                            <button class="admin-btn admin-btn-secondary" onclick="resetSettings()">↻ Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="margin-top: 2rem;">
+                        <h3>Database Management</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <button class="admin-btn admin-btn-secondary" onclick="backupDatabase()">💾 Backup Database</button>
+                            <button class="admin-btn admin-btn-secondary" onclick="optimizeDatabase()">⚡ Optimize DB</button>
+                            <button class="admin-btn admin-btn-danger" onclick="resetDatabase()">🔄 Reset (Caution!)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div id="admin-security" class="admin-tab-content" style="display: none;">
+                    <div class="admin-card">
+                        <h3>Security & Alerts</h3>
+
+                        <div class="admin-alert-group" id="securityAlertsList">
+                            <div class="admin-alert-item admin-alert-info">
+                                <div class="alert-icon">ℹ️</div>
+                                <div class="alert-content">
+                                    <div class="alert-title">System Initialized</div>
+                                    <div class="alert-message">Admin panel loaded successfully</div>
+                                    <div class="alert-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="margin-top: 2rem;">
+                        <h3>IP Whitelist/Blacklist</h3>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label>Blocked IPs:</label>
+                            <div class="admin-ip-list" id="blockedIPs">
+                                <div class="admin-ip-item">
+                                    <span>No IPs blocked</span>
+                                    <button class="admin-btn-small" onclick="removeIP(this)">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label>Add IP Address:</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" placeholder="192.168.1.1" class="admin-input" id="newIP" style="flex: 1;">
+                                <button class="admin-btn admin-btn-primary" onclick="blockIP()">Block IP</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Invitations Tab -->
+                <div id="admin-invitations" class="admin-tab-content" style="display: none;">
+                    <div class="admin-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3>Create Admin Invitations</h3>
+                            <button class="admin-btn admin-btn-primary" onclick="toggleCreateInvitationForm()">+ New Invitation</button>
+                        </div>
+
+                        <!-- Create Invitation Form -->
+                        <div id="createInvitationForm" style="display: none; background: rgba(220, 47, 2, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid #dc2f02; margin-bottom: 2rem;">
+                            <h4>Invite New Administrator</h4>
+                            <div class="admin-grid-2">
+                                <div>
+                                    <label>Email Address *</label>
+                                    <input type="email" id="inviteEmail" placeholder="admin@example.com" class="admin-input" required>
+                                </div>
+                                <div>
+                                    <label>Full Name</label>
+                                    <input type="text" id="inviteFullName" placeholder="John Doe" class="admin-input">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label>Reason / Notes</label>
+                                <textarea id="inviteNotes" placeholder="Why are you inviting this person?" class="admin-input" style="min-height: 80px; resize: vertical;"></textarea>
+                            </div>
+
+                            <div>
+                                <label>Invitation Expires In (days)</label>
+                                <input type="number" id="inviteExpiry" value="7" min="1" max="90" class="admin-input" style="max-width: 150px;">
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                                <button class="admin-btn admin-btn-primary" onclick="generateInvitation()">🔗 Generate Invitation Link</button>
+                                <button class="admin-btn admin-btn-secondary" onclick="toggleCreateInvitationForm()">Cancel</button>
+                            </div>
+                        </div>
+
+                        <!-- Invitation Link Display -->
+                        <div id="invitationLinkContainer" style="display: none; background: rgba(46, 213, 115, 0.1); padding: 1.5rem; border-radius: 8px; border: 1px solid #2ed573; margin-bottom: 2rem;">
+                            <h4 style="color: #2ed573; margin-top: 0;">✅ Invitation Created Successfully</h4>
+                            <p style="color: #aaa; font-size: 14px;">Share this link with the person you're inviting:</p>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                <input type="text" id="invitationLink" readonly class="admin-input" style="flex: 1;">
+                                <button class="admin-btn admin-btn-primary" onclick="copyInvitationLink()">📋 Copy</button>
+                            </div>
+                            <p style="color: #aaa; font-size: 12px; margin-top: 1rem;">Link expires: <span id="invitationExpires"></span></p>
+                            <button class="admin-btn admin-btn-secondary" onclick="closeInvitationLink()" style="margin-top: 1rem;">Done</button>
+                        </div>
+
+                        <h4>Pending Invitations</h4>
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Email</th>
+                                        <th>Full Name</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Expires</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invitationsList">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; padding: 2rem;">Loading invitations...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="margin-top: 2rem;">
+                        <h3>📝 Invitation Link Instructions</h3>
+                        <div style="background: rgba(100, 150, 255, 0.1); padding: 1rem; border-radius: 5px; font-size: 14px;">
+                            <p><strong>How to invite external administrators:</strong></p>
+                            <ol style="margin-left: 1.5rem;">
+                                <li>Fill in the email address and full name of the person</li>
+                                <li>Click "Generate Invitation Link"</li>
+                                <li>Copy the generated link and share it with them (via email, secure channel, etc.)</li>
+                                <li>They can only register as admin by using this link</li>
+                                <li>The link expires after the specified number of days</li>
+                                <li>Once they register, the invitation status changes to "accepted"</li>
+                            </ol>
+                            <p style="margin-top: 1rem; color: #ffa502;"><strong>Security Note:</strong> Only people with a valid invitation link can register as administrators. Keep invitation links secure!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Wi-Fi Security Audit. Legal & Ethical Security Testing Tool.</p>
+            <p>
+                <strong>Disclaimer:</strong> Unauthorized access to computer systems is illegal. 
+                This tool is for authorized testing only. Always obtain permission before scanning.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/port-scanner.js"></script>
+    <script src="js/password-analyzer.js"></script>
+    <script src="js/report-generator.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

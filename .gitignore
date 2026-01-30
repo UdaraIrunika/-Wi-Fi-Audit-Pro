@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+error.log
+
+# Backups
+backups/
+*.sql
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Config files with sensitive data
+config/database.php
+config/settings.json
+config/blocklist.txt
+
+# Upload directories
+uploads/
+reports/
+
+# Cache
+cache/
+*.cache

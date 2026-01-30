@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Security Education - Learning Center</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .education-hero {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .education-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .education-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .topic-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .topic-nav a {
+            padding: 10px 20px;
+            background: #1a1f3a;
+            border: 1px solid #37474f;
+            border-radius: 8px;
+            color: #42a5f5;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .topic-nav a:hover {
+            background: #252d47;
+            transform: translateY(-2px);
+        }
+        .lesson-card {
+            background: #1a1f3a;
+            border: 1px solid #37474f;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .lesson-card h2 {
+            color: #42a5f5;
+            margin-top: 0;
+            font-size: 2rem;
+            border-bottom: 2px solid #1976d2;
+            padding-bottom: 15px;
+        }
+        .lesson-card h3 {
+            color: #64b5f6;
+            margin-top: 25px;
+        }
+        .lesson-card ul {
+            line-height: 1.8;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid #37474f;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: #252d47;
+            color: #42a5f5;
+        }
+        .comparison-table tr:hover {
+            background: #1a1f3a;
+        }
+        .security-level {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .security-level.critical {
+            background: rgba(211, 47, 47, 0.2);
+            color: #d32f2f;
+        }
+        .security-level.warning {
+            background: rgba(251, 192, 45, 0.2);
+            color: #fbc02d;
+        }
+        .security-level.good {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        .security-level.excellent {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+        .code-block {
+            background: #0a0e27;
+            border: 1px solid #37474f;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            color: #4caf50;
+        }
+        .tip-box {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .tip-box h4 {
+            color: #42a5f5;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box h4 {
+            color: #ff9800;
+            margin-top: 0;
+        }
+        .quiz-section {
+            background: #252d47;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+        .quiz-question {
+            margin: 20px 0;
+        }
+        .quiz-options {
+            list-style: none;
+            padding: 0;
+        }
+        .quiz-options li {
+            background: #1a1f3a;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .quiz-options li:hover {
+            border-color: #42a5f5;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #1976d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .back-btn:hover {
+            background: #1565c0;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="education-hero">
+        <h1>🎓 Wi-Fi Security Education Center</h1>
+        <p>Master the fundamentals of wireless network security</p>
+        <p style="font-size: 0.9rem; margin-top: 15px;">
+            <a href="index.html" class="back-btn">← Back to Dashboard</a>
+        </p>
+    </div>
+
+    <div class="container">
+        <!-- Quick Navigation -->
+        <div class="topic-nav">
+            <a href="#encryption">Encryption Basics</a>
+            <a href="#protocols">Security Protocols</a>
+            <a href="#attacks">Attack Vectors</a>
+            <a href="#defense">Defense Strategies</a>
+            <a href="#bestpractices">Best Practices</a>
+            <a href="#tools">Security Tools</a>
+            <a href="#quiz">Test Your Knowledge</a>
+        </div>
+
+        <!-- Lesson 1: Encryption Fundamentals -->
+        <div id="encryption" class="lesson-card">
+            <h2>📡 Understanding Wi-Fi Encryption</h2>
+            
+            <h3>What is Wi-Fi Encryption?</h3>
+            <p>
+                Wi-Fi encryption scrambles data transmitted between your device and the wireless access point, 
+                making it unreadable to anyone who might intercept it. Without encryption, your data travels 
+                in plain text, visible to anyone with the right tools.
+            </p>
+
+            <h3>Evolution of Wi-Fi Encryption Standards</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Protocol</th>
+                        <th>Year</th>
+                        <th>Encryption</th>
+                        <th>Security Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>OPEN</strong></td>
+                        <td>-</td>
+                        <td>None</td>
+                        <td><span class="security-level critical">CRITICAL</span></td>
+                        <td>Never use. All traffic visible in plain text.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WEP</strong></td>
+                        <td>1997</td>
+                        <td>RC4 (40-128 bit)</td>
+                        <td><span class="security-level critical">CRITICAL</span></td>
+                        <td>Deprecated. Can be cracked in minutes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WPA</strong></td>
+                        <td>2003</td>
+                        <td>TKIP</td>
+                        <td><span class="security-level warning">WARNING</span></td>
+                        <td>Legacy. Has known vulnerabilities.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WPA2</strong></td>
+                        <td>2004</td>
+                        <td>AES-CCMP</td>
+                        <td><span class="security-level good">GOOD</span></td>
+                        <td>Current standard. Strong with proper configuration.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WPA3</strong></td>
+                        <td>2018</td>
+                        <td>AES-GCMP</td>
+                        <td><span class="security-level excellent">EXCELLENT</span></td>
+                        <td>Latest standard. Enhanced protection against attacks.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                <h4>💡 Key Takeaway</h4>
+                <p>Always use <strong>WPA3</strong> if your devices support it. If not, use <strong>WPA2 with AES</strong> 
+                encryption and a strong password (20+ characters with mixed complexity).</p>
+            </div>
+        </div>
+
+        <!-- Lesson 2: Security Protocols -->
+        <div id="protocols" class="lesson-card">
+            <h2>🔐 Wi-Fi Security Protocols Deep Dive</h2>
+
+            <h3>WPA2 - Current Standard</h3>
+            <p>WPA2 (Wi-Fi Protected Access 2) uses AES (Advanced Encryption Standard) encryption with 128-bit keys.</p>
+            
+            <h4>WPA2-Personal (PSK)</h4>
+            <ul>
+                <li>Uses Pre-Shared Key (password)</li>
+                <li>Suitable for home and small office networks</li>
+                <li>Security depends on password strength</li>
+                <li>Vulnerable to brute-force if password is weak</li>
+            </ul>
+
+            <h4>WPA2-Enterprise</h4>
+            <ul>
+                <li>Uses 802.1X authentication with RADIUS server</li>
+                <li>Individual credentials for each user</li>
+                <li>Suitable for corporate environments</li>
+                <li>More complex but significantly more secure</li>
+            </ul>
+
+            <h3>WPA3 - Next Generation Security</h3>
+            <p>WPA3 introduces several enhancements over WPA2:</p>
+            <ul>
+                <li><strong>SAE (Simultaneous Authentication of Equals):</strong> Replaces PSK with more secure handshake</li>
+                <li><strong>Forward Secrecy:</strong> Past traffic cannot be decrypted even if password is compromised</li>
+                <li><strong>Protection Against Brute-Force:</strong> Built-in defense against password guessing attacks</li>
+                <li><strong>192-bit Security:</strong> Optional mode for government and enterprise use</li>
+                <li><strong>Easy Connect:</strong> Simplified setup for IoT devices</li>
+            </ul>
+
+            <div class="warning-box">
+                <h4>⚠️ Important Security Note</h4>
+                <p>WPA3 is backward compatible with WPA2, but this "transition mode" can introduce vulnerabilities. 
+                For maximum security, use WPA3-only mode if all your devices support it.</p>
+            </div>
+        </div>
+
+        <!-- Lesson 3: Attack Vectors -->
+        <div id="attacks" class="lesson-card">
+            <h2>⚔️ Common Wi-Fi Attack Vectors (Educational)</h2>
+
+            <div class="warning-box">
+                <h4>🚨 Legal Disclaimer</h4>
+                <p><strong>This information is for EDUCATIONAL purposes only.</strong> Attempting these attacks 
+                against networks you don't own or have explicit permission to test is ILLEGAL and can result in 
+                criminal prosecution.</p>
+            </div>
+
+            <h3>1. Passive Eavesdropping</h3>
+            <p><strong>How it works:</strong> Attacker monitors wireless traffic without connecting to the network.</p>
+            <ul>
+                <li>Most effective against open or WEP networks</li>
+                <li>Can capture unencrypted data packets</li>
+                <li>Difficult to detect as attacker is passive</li>
+            </ul>
+            <p><strong>Defense:</strong> Use WPA2/WPA3 encryption. Avoid transmitting sensitive data over public Wi-Fi.</p>
+
+            <h3>2. Evil Twin / Rogue Access Point</h3>
+            <p><strong>How it works:</strong> Attacker creates a fake access point with same name as legitimate network.</p>
+            <ul>
+                <li>Users unknowingly connect to malicious AP</li>
+                <li>Attacker can intercept all traffic</li>
+                <li>Can redirect to phishing pages</li>
+            </ul>
+            <p><strong>Defense:</strong> Verify network authenticity before connecting. Use VPN on untrusted networks.</p>
+
+            <h3>3. Man-in-the-Middle (MITM)</h3>
+            <p><strong>How it works:</strong> Attacker positions between client and access point, intercepting communications.</p>
+            <ul>
+                <li>Can read, modify, or inject data</li>
+                <li>Often combined with ARP spoofing</li>
+                <li>Can downgrade encrypted connections</li>
+            </ul>
+            <p><strong>Defense:</strong> Use end-to-end encryption (HTTPS, VPN). Enable certificate validation.</p>
+
+            <h3>4. Deauthentication Attack</h3>
+            <p><strong>How it works:</strong> Sends forged deauth frames to disconnect clients from AP.</p>
+            <ul>
+                <li>Can force reconnection to capture handshakes</li>
+                <li>Denial of service attack</li>
+                <li>WPA3 includes protection against this</li>
+            </ul>
+            <p><strong>Defense:</strong> Use WPA3 with Protected Management Frames (PMF/802.11w) enabled.</p>
+
+            <h3>5. Brute-Force / Dictionary Attacks</h3>
+            <p><strong>How it works:</strong> Attacker captures WPA handshake and attempts to crack password offline.</p>
+            <ul>
+                <li>Effectiveness depends on password strength</li>
+                <li>Can test millions of passwords per second with GPU</li>
+                <li>Common passwords can be cracked in minutes</li>
+            </ul>
+            <p><strong>Defense:</strong> Use long (20+ chars), random passwords. Enable WPA3 which resists offline attacks.</p>
+        </div>
+
+        <!-- Lesson 4: Defense Strategies -->
+        <div id="defense" class="lesson-card">
+            <h2>🛡️ Defense-in-Depth Strategies</h2>
+
+            <h3>Network Segmentation</h3>
+            <p>Isolate different types of devices and users:</p>
+            <ul>
+                <li><strong>Main Network:</strong> Trusted devices (computers, phones)</li>
+                <li><strong>Guest Network:</strong> Visitors with internet-only access</li>
+                <li><strong>IoT Network:</strong> Smart devices isolated from sensitive data</li>
+                <li><strong>Work Network:</strong> Separate for business activities if working from home</li>
+            </ul>
+
+            <div class="code-block">
+# Example Network Segmentation
+Main: 192.168.1.0/24    → Full LAN access
+Guest: 192.168.2.0/24   → Internet only
+IoT: 192.168.3.0/24     → Restricted, monitored
+            </div>
+
+            <h3>Router Security Hardening</h3>
+            <ol>
+                <li><strong>Change Default Credentials:</strong> Never use admin/admin</li>
+                <li><strong>Disable WPS:</strong> Known security vulnerability</li>
+                <li><strong>Disable Remote Management:</strong> Unless absolutely necessary</li>
+                <li><strong>Enable Firewall:</strong> Block unwanted inbound connections</li>
+                <li><strong>Disable UPnP:</strong> Can be exploited to open ports</li>
+                <li><strong>Update Firmware:</strong> Keep router software current</li>
+                <li><strong>Use DNS Filtering:</strong> Block malicious domains (OpenDNS, Quad9)</li>
+                <li><strong>Enable Logging:</strong> Monitor for suspicious activity</li>
+            </ol>
+
+            <h3>Client-Side Protection</h3>
+            <ul>
+                <li>Use VPN on public/untrusted networks</li>
+                <li>Forget networks when not in use</li>
+                <li>Disable auto-connect to open networks</li>
+                <li>Keep devices updated with security patches</li>
+                <li>Use firewall on client devices</li>
+            </ul>
+        </div>
+
+        <!-- Lesson 5: Best Practices -->
+        <div id="bestpractices" class="lesson-card">
+            <h2>✅ Wi-Fi Security Best Practices</h2>
+
+            <h3>Password Security</h3>
+            <div class="tip-box">
+                <h4>Creating Strong Wi-Fi Passwords</h4>
+                <p><strong>Good Example:</strong> <code>My!Coffee#Tastes@Better$Than2024Yours</code></p>
+                <ul>
+                    <li>Minimum 20 characters (longer is better)</li>
+                    <li>Mix uppercase, lowercase, numbers, symbols</li>
+                    <li>Avoid dictionary words, personal info</li>
+                    <li>Use password manager to generate/store</li>
+                    <li>Change password if ever shared or compromised</li>
+                </ul>
+            </div>
+
+            <h3>Network Configuration Checklist</h3>
+            <ul>
+                <li>✅ Enable WPA3 (or minimum WPA2-AES)</li>
+                <li>✅ Use strong, unique passwords (20+ characters)</li>
+                <li>✅ Change default router admin credentials</li>
+                <li>✅ Disable WPS (Wi-Fi Protected Setup)</li>
+                <li>✅ Enable firewall on router</li>
+                <li>✅ Update router firmware regularly</li>
+                <li>✅ Disable remote management unless needed</li>
+                <li>✅ Enable Protected Management Frames (802.11w/PMF)</li>
+                <li>✅ Hide SSID (optional, limited benefit)</li>
+                <li>✅ Create separate guest network</li>
+                <li>✅ Disable unused network protocols (Telnet, SNMP)</li>
+                <li>✅ Enable MAC address filtering (optional layer)</li>
+                <li>✅ Reduce wireless signal strength if possible</li>
+                <li>✅ Monitor connected devices regularly</li>
+                <li>✅ Conduct security audits quarterly</li>
+            </ul>
+
+            <h3>Regular Maintenance Schedule</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Frequency</th>
+                        <th>Tasks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Weekly</strong></td>
+                        <td>Check connected devices list</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monthly</strong></td>
+                        <td>Review router logs, check for firmware updates</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quarterly</strong></td>
+                        <td>Change Wi-Fi password, audit network configuration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Annually</strong></td>
+                        <td>Full security assessment, consider hardware upgrades</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Lesson 6: Security Tools -->
+        <div id="tools" class="lesson-card">
+            <h2>🔧 Legitimate Security Tools</h2>
+
+            <div class="warning-box">
+                <h4>⚖️ Legal Use Only</h4>
+                <p>These tools should ONLY be used on networks you own or have explicit written permission to test.</p>
+            </div>
+
+            <h3>Network Analysis Tools</h3>
+            <ul>
+                <li><strong>Wireshark:</strong> Packet analyzer for network troubleshooting</li>
+                <li><strong>Nmap:</strong> Network mapper and port scanner</li>
+                <li><strong>NetSpot:</strong> Wi-Fi site survey and analysis</li>
+                <li><strong>inSSIDer:</strong> Wi-Fi scanner and optimizer</li>
+            </ul>
+
+            <h3>Security Auditing Tools</h3>
+            <ul>
+                <li><strong>Aircrack-ng Suite:</strong> Wi-Fi security auditing (legal use only)</li>
+                <li><strong>Hashcat:</strong> Password recovery and testing</li>
+                <li><strong>Kismet:</strong> Wireless network detector and analyzer</li>
+                <li><strong>Fern Wifi Cracker:</strong> Security testing (authorized use)</li>
+            </ul>
+
+            <h3>Router Security Scanners</h3>
+            <ul>
+                <li><strong>OpenVAS:</strong> Open-source vulnerability scanner</li>
+                <li><strong>Nessus:</strong> Comprehensive vulnerability assessment</li>
+                <li><strong>RouterScan:</strong> Router security checker</li>
+            </ul>
+
+            <div class="tip-box">
+                <h4>💡 Our Application</h4>
+                <p>This Wi-Fi Security Audit tool simulates scanning for educational purposes. 
+                It helps you understand vulnerabilities without performing actual attacks. 
+                Use it to learn about security concepts safely and legally.</p>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz" class="lesson-card">
+            <h2>📝 Test Your Knowledge - 50 Questions</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Complete 10 rounds of 5 questions each to master Wi-Fi security concepts!</p>
+            
+            <div id="quizStats" style="text-align: center; margin-bottom: 20px; padding: 20px; background: #252d47; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                    <div><strong>Round:</strong> <span id="currentRound">1</span>/10</div>
+                    <div><strong>Score:</strong> <span id="quizScore">0</span>/50</div>
+                    <div><strong>Progress:</strong> <span id="quizProgress">0%</span></div>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <!-- Round 1: Wi-Fi Encryption Basics -->
+                <div class="quiz-round" id="round1">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 1: Wi-Fi Encryption Basics</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q1: Which Wi-Fi encryption should you use for maximum security?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 1)">A) WEP - It's the fastest</li>
+                            <li onclick="answerQuestion(this, false, 1)">B) OPEN - No password needed</li>
+                            <li onclick="answerQuestion(this, true, 1)">C) WPA3 - Latest and most secure</li>
+                            <li onclick="answerQuestion(this, false, 1)">D) WPA - Balanced security</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q2: What year was WPA3 introduced?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 1)">A) 2004</li>
+                            <li onclick="answerQuestion(this, false, 1)">B) 2010</li>
+                            <li onclick="answerQuestion(this, true, 1)">C) 2018</li>
+                            <li onclick="answerQuestion(this, false, 1)">D) 2020</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q3: What encryption algorithm does WPA2 use?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 1)">A) RC4</li>
+                            <li onclick="answerQuestion(this, true, 1)">B) AES</li>
+                            <li onclick="answerQuestion(this, false, 1)">C) DES</li>
+                            <li onclick="answerQuestion(this, false, 1)">D) MD5</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q4: How long does it take to crack WEP encryption with modern tools?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 1)">A) Several weeks</li>
+                            <li onclick="answerQuestion(this, false, 1)">B) Several days</li>
+                            <li onclick="answerQuestion(this, true, 1)">C) Minutes to hours</li>
+                            <li onclick="answerQuestion(this, false, 1)">D) Years</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q5: What does AES stand for?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, true, 1)">A) Advanced Encryption Standard</li>
+                            <li onclick="answerQuestion(this, false, 1)">B) Automated Encryption System</li>
+                            <li onclick="answerQuestion(this, false, 1)">C) Applied Encryption Security</li>
+                            <li onclick="answerQuestion(this, false, 1)">D) Access Encryption Standard</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 2: Password Security -->
+                <div class="quiz-round" id="round2" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 2: Password Security</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q6: What is the minimum recommended password length for Wi-Fi?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 2)">A) 8 characters</li>
+                            <li onclick="answerQuestion(this, false, 2)">B) 12 characters</li>
+                            <li onclick="answerQuestion(this, true, 2)">C) 20+ characters</li>
+                            <li onclick="answerQuestion(this, false, 2)">D) 6 characters</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q7: Which password is strongest?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 2)">A) password123</li>
+                            <li onclick="answerQuestion(this, false, 2)">B) MyName2024</li>
+                            <li onclick="answerQuestion(this, true, 2)">C) xK9#mP2$vL8@qW3&zR7</li>
+                            <li onclick="answerQuestion(this, false, 2)">D) 12345678901234567890</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q8: How often should you change your Wi-Fi password?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 2)">A) Never</li>
+                            <li onclick="answerQuestion(this, false, 2)">B) Every week</li>
+                            <li onclick="answerQuestion(this, true, 2)">C) Every 3-6 months, or if compromised</li>
+                            <li onclick="answerQuestion(this, false, 2)">D) Only when buying new router</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q9: What tool should you use to generate strong passwords?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 2)">A) Your brain</li>
+                            <li onclick="answerQuestion(this, true, 2)">B) Password manager with generator</li>
+                            <li onclick="answerQuestion(this, false, 2)">C) Dictionary</li>
+                            <li onclick="answerQuestion(this, false, 2)">D) Social media profile</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q10: What makes a password vulnerable to dictionary attacks?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 2)">A) Using special characters</li>
+                            <li onclick="answerQuestion(this, true, 2)">B) Using common words</li>
+                            <li onclick="answerQuestion(this, false, 2)">C) Being too long</li>
+                            <li onclick="answerQuestion(this, false, 2)">D) Using mixed case</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 3: Network Attacks -->
+                <div class="quiz-round" id="round3" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 3: Attack Vectors</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q11: What is an "Evil Twin" attack?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 3)">A) Malware that duplicates files</li>
+                            <li onclick="answerQuestion(this, true, 3)">B) Fake Wi-Fi network impersonating legitimate one</li>
+                            <li onclick="answerQuestion(this, false, 3)">C) Router firmware bug</li>
+                            <li onclick="answerQuestion(this, false, 3)">D) Duplicate MAC address</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q12: What does MITM stand for?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 3)">A) Message In The Mail</li>
+                            <li onclick="answerQuestion(this, true, 3)">B) Man-in-the-Middle</li>
+                            <li onclick="answerQuestion(this, false, 3)">C) Malware In The Memory</li>
+                            <li onclick="answerQuestion(this, false, 3)">D) Monitor In The Machine</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q13: What is a deauthentication attack?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 3)">A) Password guessing</li>
+                            <li onclick="answerQuestion(this, false, 3)">B) Stealing login credentials</li>
+                            <li onclick="answerQuestion(this, true, 3)">C) Forcing devices to disconnect from network</li>
+                            <li onclick="answerQuestion(this, false, 3)">D) Blocking router admin access</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q14: Which attack captures handshake for offline cracking?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 3)">A) Evil Twin</li>
+                            <li onclick="answerQuestion(this, true, 3)">B) Brute-force with deauth</li>
+                            <li onclick="answerQuestion(this, false, 3)">C) DNS Spoofing</li>
+                            <li onclick="answerQuestion(this, false, 3)">D) Port Scanning</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q15: What is passive eavesdropping?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 3)">A) Actively jamming signals</li>
+                            <li onclick="answerQuestion(this, true, 3)">B) Monitoring traffic without connecting</li>
+                            <li onclick="answerQuestion(this, false, 3)">C) Sending fake packets</li>
+                            <li onclick="answerQuestion(this, false, 3)">D) Crashing the router</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 4: Router Security -->
+                <div class="quiz-round" id="round4" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 4: Router Security</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q16: What should you do with WPS?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, true, 4)">A) Disable it - known security risk</li>
+                            <li onclick="answerQuestion(this, false, 4)">B) Enable it for convenience</li>
+                            <li onclick="answerQuestion(this, false, 4)">C) Use PIN method only</li>
+                            <li onclick="answerQuestion(this, false, 4)">D) Keep default settings</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q17: What is the first thing to change on a new router?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 4)">A) Wi-Fi name</li>
+                            <li onclick="answerQuestion(this, true, 4)">B) Default admin credentials</li>
+                            <li onclick="answerQuestion(this, false, 4)">C) Firmware version</li>
+                            <li onclick="answerQuestion(this, false, 4)">D) LED lights</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q18: Should you enable remote management on your router?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 4)">A) Yes, always for convenience</li>
+                            <li onclick="answerQuestion(this, true, 4)">B) No, unless absolutely necessary</li>
+                            <li onclick="answerQuestion(this, false, 4)">C) Yes, it's more secure</li>
+                            <li onclick="answerQuestion(this, false, 4)">D) It doesn't matter</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q19: How often should you update router firmware?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 4)">A) Never - if it works, don't fix it</li>
+                            <li onclick="answerQuestion(this, true, 4)">B) Regularly when updates available</li>
+                            <li onclick="answerQuestion(this, false, 4)">C) Only when router breaks</li>
+                            <li onclick="answerQuestion(this, false, 4)">D) Every 5 years</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q20: What is UPnP and why disable it?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 4)">A) Security protocol - don't disable</li>
+                            <li onclick="answerQuestion(this, true, 4)">B) Auto port-forwarding - security risk</li>
+                            <li onclick="answerQuestion(this, false, 4)">C) Encryption method - keep enabled</li>
+                            <li onclick="answerQuestion(this, false, 4)">D) Password manager - safe feature</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 5: Network Protocols -->
+                <div class="quiz-round" id="round5" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 5: Network Protocols</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q21: What does SAE stand for in WPA3?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 5)">A) Secure Access Encryption</li>
+                            <li onclick="answerQuestion(this, true, 5)">B) Simultaneous Authentication of Equals</li>
+                            <li onclick="answerQuestion(this, false, 5)">C) Standard Authentication Engine</li>
+                            <li onclick="answerQuestion(this, false, 5)">D) System Access Enabler</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q22: What is the main advantage of WPA3 over WPA2?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 5)">A) Faster speeds</li>
+                            <li onclick="answerQuestion(this, true, 5)">B) Forward secrecy</li>
+                            <li onclick="answerQuestion(this, false, 5)">C) Cheaper hardware</li>
+                            <li onclick="answerQuestion(this, false, 5)">D) Longer range</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q23: What does PMF protect against?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 5)">A) Password attacks</li>
+                            <li onclick="answerQuestion(this, true, 5)">B) Deauthentication attacks</li>
+                            <li onclick="answerQuestion(this, false, 5)">C) Port scanning</li>
+                            <li onclick="answerQuestion(this, false, 5)">D) Malware infections</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q24: What is 802.11w?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 5)">A) New Wi-Fi speed standard</li>
+                            <li onclick="answerQuestion(this, true, 5)">B) Protected Management Frames</li>
+                            <li onclick="answerQuestion(this, false, 5)">C) Wireless router protocol</li>
+                            <li onclick="answerQuestion(this, false, 5)">D) Encryption algorithm</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q25: What does TKIP stand for?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, true, 5)">A) Temporal Key Integrity Protocol</li>
+                            <li onclick="answerQuestion(this, false, 5)">B) Total Key Inspection Process</li>
+                            <li onclick="answerQuestion(this, false, 5)">C) Transfer Key Integration Protocol</li>
+                            <li onclick="answerQuestion(this, false, 5)">D) Tactical Key Identity Protection</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 6: Security Tools -->
+                <div class="quiz-round" id="round6" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 6: Security Tools & Analysis</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q26: What is Wireshark used for?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 6)">A) Breaking Wi-Fi passwords</li>
+                            <li onclick="answerQuestion(this, true, 6)">B) Network packet analysis</li>
+                            <li onclick="answerQuestion(this, false, 6)">C) Router configuration</li>
+                            <li onclick="answerQuestion(this, false, 6)">D) Virus scanning</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q27: What does Nmap primarily do?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 6)">A) Maps physical locations</li>
+                            <li onclick="answerQuestion(this, true, 6)">B) Network mapping and port scanning</li>
+                            <li onclick="answerQuestion(this, false, 6)">C) Password recovery</li>
+                            <li onclick="answerQuestion(this, false, 6)">D) Wi-Fi signal boosting</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q28: When is it legal to use Aircrack-ng?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 6)">A) On any Wi-Fi network</li>
+                            <li onclick="answerQuestion(this, false, 6)">B) On public networks only</li>
+                            <li onclick="answerQuestion(this, true, 6)">C) Only on networks you own/have permission</li>
+                            <li onclick="answerQuestion(this, false, 6)">D) On neighbor's network</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q29: What is Kismet designed to detect?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 6)">A) Viruses and malware</li>
+                            <li onclick="answerQuestion(this, true, 6)">B) Wireless networks and devices</li>
+                            <li onclick="answerQuestion(this, false, 6)">C) Hard drive failures</li>
+                            <li onclick="answerQuestion(this, false, 6)">D) Browser cookies</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q30: What does a VPN primarily provide?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 6)">A) Faster internet speeds</li>
+                            <li onclick="answerQuestion(this, false, 6)">B) Free Wi-Fi access</li>
+                            <li onclick="answerQuestion(this, true, 6)">C) Encrypted tunnel for traffic</li>
+                            <li onclick="answerQuestion(this, false, 6)">D) Better signal strength</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 7: Advanced Concepts -->
+                <div class="quiz-round" id="round7" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 7: Advanced Security Concepts</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q31: What is network segmentation?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 7)">A) Dividing bandwidth equally</li>
+                            <li onclick="answerQuestion(this, true, 7)">B) Separating networks for different purposes</li>
+                            <li onclick="answerQuestion(this, false, 7)">C) Splitting Wi-Fi into 2.4GHz and 5GHz</li>
+                            <li onclick="answerQuestion(this, false, 7)">D) Using multiple routers randomly</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q32: What should IoT devices be placed on?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 7)">A) Main network with computers</li>
+                            <li onclick="answerQuestion(this, true, 7)">B) Separate isolated network</li>
+                            <li onclick="answerQuestion(this, false, 7)">C) Guest network</li>
+                            <li onclick="answerQuestion(this, false, 7)">D) Open network</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q33: What is the purpose of MAC filtering?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 7)">A) Blocks Apple devices</li>
+                            <li onclick="answerQuestion(this, true, 7)">B) Allows only specified devices to connect</li>
+                            <li onclick="answerQuestion(this, false, 7)">C) Encrypts all traffic</li>
+                            <li onclick="answerQuestion(this, false, 7)">D) Speeds up network</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q34: Can MAC addresses be spoofed?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 7)">A) No, they're hardware-locked</li>
+                            <li onclick="answerQuestion(this, true, 7)">B) Yes, relatively easily</li>
+                            <li onclick="answerQuestion(this, false, 7)">C) Only with special hardware</li>
+                            <li onclick="answerQuestion(this, false, 7)">D) Only on Windows systems</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q35: What is defense-in-depth?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 7)">A) Using the longest password</li>
+                            <li onclick="answerQuestion(this, false, 7)">B) Hiding your router</li>
+                            <li onclick="answerQuestion(this, true, 7)">C) Multiple layers of security</li>
+                            <li onclick="answerQuestion(this, false, 7)">D) Maximum encryption only</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 8: Best Practices -->
+                <div class="quiz-round" id="round8" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 8: Security Best Practices</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q36: Should you hide your SSID?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 8)">A) Yes, it makes network invisible</li>
+                            <li onclick="answerQuestion(this, true, 8)">B) Optional - provides minimal security</li>
+                            <li onclick="answerQuestion(this, false, 8)">C) No, it breaks all devices</li>
+                            <li onclick="answerQuestion(this, false, 8)">D) Yes, mandatory for security</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q37: What should you do before connecting to public Wi-Fi?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 8)">A) Nothing, it's always safe</li>
+                            <li onclick="answerQuestion(this, true, 8)">B) Enable VPN</li>
+                            <li onclick="answerQuestion(this, false, 8)">C) Disable firewall</li>
+                            <li onclick="answerQuestion(this, false, 8)">D) Share your location</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q38: How often should you check connected devices?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 8)">A) Once a year</li>
+                            <li onclick="answerQuestion(this, false, 8)">B) Never needed</li>
+                            <li onclick="answerQuestion(this, true, 8)">C) Weekly or regularly</li>
+                            <li onclick="answerQuestion(this, false, 8)">D) Only when internet is slow</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q39: What should guest networks provide?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 8)">A) Full access to all devices</li>
+                            <li onclick="answerQuestion(this, true, 8)">B) Internet-only access</li>
+                            <li onclick="answerQuestion(this, false, 8)">C) Access to your files</li>
+                            <li onclick="answerQuestion(this, false, 8)">D) Admin privileges</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q40: When should you change Wi-Fi password immediately?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 8)">A) Every Monday</li>
+                            <li onclick="answerQuestion(this, true, 8)">B) When compromised or shared</li>
+                            <li onclick="answerQuestion(this, false, 8)">C) Every month regardless</li>
+                            <li onclick="answerQuestion(this, false, 8)">D) Never change if strong</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 9: Vulnerabilities -->
+                <div class="quiz-round" id="round9" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 9: Vulnerabilities & Risks</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q41: What is KRACK?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 9)">A) Password cracking tool</li>
+                            <li onclick="answerQuestion(this, true, 9)">B) WPA2 key reinstallation attack</li>
+                            <li onclick="answerQuestion(this, false, 9)">C) Router brand name</li>
+                            <li onclick="answerQuestion(this, false, 9)">D) New encryption standard</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q42: What makes WPS vulnerable?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 9)">A) Too much encryption</li>
+                            <li onclick="answerQuestion(this, true, 9)">B) 8-digit PIN can be brute-forced</li>
+                            <li onclick="answerQuestion(this, false, 9)">C) Slows down network</li>
+                            <li onclick="answerQuestion(this, false, 9)">D) Incompatible with devices</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q43: What is DNS hijacking?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 9)">A) Stealing domain names</li>
+                            <li onclick="answerQuestion(this, true, 9)">B) Redirecting DNS queries to malicious servers</li>
+                            <li onclick="answerQuestion(this, false, 9)">C) DDoS attack on DNS servers</li>
+                            <li onclick="answerQuestion(this, false, 9)">D) Blocking all internet access</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q44: What is ARP spoofing?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 9)">A) Faking IP addresses</li>
+                            <li onclick="answerQuestion(this, true, 9)">B) Sending fake MAC-to-IP mappings</li>
+                            <li onclick="answerQuestion(this, false, 9)">C) Spoofing email addresses</li>
+                            <li onclick="answerQuestion(this, false, 9)">D) Creating fake websites</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q45: What risk does an outdated router pose?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 9)">A) None - old is reliable</li>
+                            <li onclick="answerQuestion(this, false, 9)">B) Only slower speeds</li>
+                            <li onclick="answerQuestion(this, true, 9)">C) Unpatched security vulnerabilities</li>
+                            <li onclick="answerQuestion(this, false, 9)">D) Higher electricity bills</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Round 10: Final Challenge -->
+                <div class="quiz-round" id="round10" style="display: none;">
+                    <h3 style="color: #42a5f5; text-align: center; margin-bottom: 20px;">Round 10: Final Challenge - Expert Level</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>Q46: What bit encryption does WPA2 use?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 10)">A) 64-bit</li>
+                            <li onclick="answerQuestion(this, true, 10)">B) 128-bit</li>
+                            <li onclick="answerQuestion(this, false, 10)">C) 256-bit</li>
+                            <li onclick="answerQuestion(this, false, 10)">D) 512-bit</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q47: What does the 4-way handshake accomplish?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 10)">A) Speeds up connection</li>
+                            <li onclick="answerQuestion(this, true, 10)">B) Establishes encryption keys</li>
+                            <li onclick="answerQuestion(this, false, 10)">C) Tests signal strength</li>
+                            <li onclick="answerQuestion(this, false, 10)">D) Checks password length</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q48: What frequency does 802.11ax (Wi-Fi 6) support?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 10)">A) 2.4 GHz only</li>
+                            <li onclick="answerQuestion(this, false, 10)">B) 5 GHz only</li>
+                            <li onclick="answerQuestion(this, true, 10)">C) Both 2.4 GHz and 5 GHz</li>
+                            <li onclick="answerQuestion(this, false, 10)">D) 6 GHz only</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q49: What is rainbow table attack?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 10)">A) Colorful malware</li>
+                            <li onclick="answerQuestion(this, true, 10)">B) Pre-computed hash lookup attack</li>
+                            <li onclick="answerQuestion(this, false, 10)">C) Network traffic visualization</li>
+                            <li onclick="answerQuestion(this, false, 10)">D) Router LED indicator hack</li>
+                        </ul>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>Q50: What is the most important security principle?</h4>
+                        <ul class="quiz-options">
+                            <li onclick="answerQuestion(this, false, 10)">A) Trust everyone</li>
+                            <li onclick="answerQuestion(this, false, 10)">B) Security through obscurity</li>
+                            <li onclick="answerQuestion(this, true, 10)">C) Defense in depth with multiple layers</li>
+                            <li onclick="answerQuestion(this, false, 10)">D) Maximum speed over security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="nextRoundBtn" onclick="nextRound()" class="back-btn" style="display: inline-block;">Next Round →</button>
+                <button id="restartQuizBtn" onclick="restartQuiz()" class="back-btn" style="display: none; background: #4caf50;">🔄 Restart Quiz</button>
+            </div>
+        </div>
+
+        <!-- Additional Resources -->
+        <div class="lesson-card">
+            <h2>📚 Additional Resources</h2>
+            <h3>Official Documentation</h3>
+            <ul>
+                <li><a href="https://www.wi-fi.org/discover-wi-fi/security" target="_blank">Wi-Fi Alliance - Security</a></li>
+                <li><a href="https://www.cisco.com/c/en/us/products/security/what-is-network-security.html" target="_blank">Cisco Network Security Guide</a></li>
+                <li><a href="https://www.nist.gov/cybersecurity" target="_blank">NIST Cybersecurity Resources</a></li>
+            </ul>
+
+            <h3>Online Courses</h3>
+            <ul>
+                <li>CompTIA Security+ Certification</li>
+                <li>Certified Ethical Hacker (CEH)</li>
+                <li>Wireless Network Security (Coursera)</li>
+                <li>Offensive Security Certified Professional (OSCP)</li>
+            </ul>
+
+            <h3>Books</h3>
+            <ul>
+                <li>"Hacking: The Art of Exploitation" by Jon Erickson</li>
+                <li>"The Web Application Hacker's Handbook" by Stuttard & Pinto</li>
+                <li>"Wireless Networks First-Step" by Jim Geier</li>
+                <li>"Network Security Essentials" by William Stallings</li>
+            </ul>
+        </div>
+
+        <!-- Back to Dashboard -->
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="index.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        let currentRound = 1;
+        let totalScore = 0;
+        let questionsAnswered = 0;
+
+        function answerQuestion(element, correct, round) {
+            const options = element.parentElement.querySelectorAll('li');
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                opt.style.opacity = '0.6';
+            });
+
+            questionsAnswered++;
+
+            if (correct) {
+                element.style.backgroundColor = '#4caf50';
+                element.style.borderColor = '#4caf50';
+                element.style.color = 'white';
+                element.innerHTML += ' ✅ Correct!';
+                totalScore++;
+            } else {
+                element.style.backgroundColor = '#d32f2f';
+                element.style.borderColor = '#d32f2f';
+                element.style.color = 'white';
+                element.innerHTML += ' ❌ Incorrect';
+            }
+
+            // Update stats
+            document.getElementById('quizScore').textContent = totalScore;
+            document.getElementById('quizProgress').textContent = Math.round((questionsAnswered / 50) * 100) + '%';
+
+            // Check if round is complete
+            const roundQuestions = document.querySelectorAll(`#round${round} .quiz-question`).length;
+            const roundAnswered = document.querySelectorAll(`#round${round} .quiz-options li[style*="pointer-events: none"]`).length;
+            
+            if (roundAnswered === roundQuestions * 4) { // 4 options per question
+                if (currentRound < 10) {
+                    document.getElementById('nextRoundBtn').style.display = 'inline-block';
+                } else {
+                    // Quiz complete
+                    document.getElementById('nextRoundBtn').style.display = 'none';
+                    document.getElementById('restartQuizBtn').style.display = 'inline-block';
+                    showFinalScore();
+                }
+            }
+        }
+
+        function nextRound() {
+            // Hide current round
+            document.getElementById(`round${currentRound}`).style.display = 'none';
+            
+            // Show next round
+            currentRound++;
+            document.getElementById(`round${currentRound}`).style.display = 'block';
+            document.getElementById('currentRound').textContent = currentRound;
+            document.getElementById('nextRoundBtn').style.display = 'none';
+
+            // Scroll to quiz section
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            // Reset variables
+            currentRound = 1;
+            totalScore = 0;
+            questionsAnswered = 0;
+
+            // Reset display
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('quizProgress').textContent = '0%';
+            document.getElementById('currentRound').textContent = '1';
+
+            // Reset all rounds
+            for (let i = 1; i <= 10; i++) {
+                const round = document.getElementById(`round${i}`);
+                if (i === 1) {
+                    round.style.display = 'block';
+                } else {
+                    round.style.display = 'none';
+                }
+
+                // Reset all options
+                const options = round.querySelectorAll('.quiz-options li');
+                options.forEach(opt => {
+                    opt.style.pointerEvents = '';
+                    opt.style.opacity = '';
+                    opt.style.backgroundColor = '';
+                    opt.style.borderColor = '';
+                    opt.style.color = '';
+                    opt.innerHTML = opt.innerHTML.replace(' ✅ Correct!', '').replace(' ❌ Incorrect', '');
+                });
+            }
+
+            // Hide restart, show next
+            document.getElementById('restartQuizBtn').style.display = 'none';
+            document.getElementById('nextRoundBtn').style.display = 'none';
+
+            // Remove final score if exists
+            const finalScore = document.getElementById('finalScoreMessage');
+            if (finalScore) {
+                finalScore.remove();
+            }
+
+            // Scroll to quiz
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showFinalScore() {
+            const percentage = (totalScore / 50) * 100;
+            let grade = '';
+            let message = '';
+            let color = '';
+
+            if (percentage >= 90) {
+                grade = 'A+ Expert';
+                message = 'Outstanding! You are a Wi-Fi security expert!';
+                color = '#4caf50';
+            } else if (percentage >= 80) {
+                grade = 'A Advanced';
+                message = 'Excellent work! You have strong security knowledge.';
+                color = '#8bc34a';
+            } else if (percentage >= 70) {
+                grade = 'B+ Proficient';
+                message = 'Good job! You understand the fundamentals well.';
+                color = '#2196f3';
+            } else if (percentage >= 60) {
+                grade = 'B Intermediate';
+                message = 'Not bad! Review the material to improve further.';
+                color = '#ff9800';
+            } else {
+                grade = 'C Beginner';
+                message = 'Keep learning! Review all lessons and try again.';
+                color = '#f44336';
+            }
+
+            const scoreHTML = `
+                <div id="finalScoreMessage" style="background: linear-gradient(135deg, ${color} 0%, rgba(255,255,255,0.1) 100%); 
+                     padding: 30px; border-radius: 12px; margin: 20px 0; text-align: center; border: 2px solid ${color};">
+                    <h2 style="color: white; font-size: 2.5rem; margin: 0;">🎉 Quiz Complete! 🎉</h2>
+                    <div style="font-size: 3rem; margin: 20px 0;">${totalScore}/50</div>
+                    <div style="font-size: 1.5rem; margin: 10px 0;">${percentage.toFixed(1)}% - Grade: ${grade}</div>
+                    <p style="font-size: 1.2rem; margin-top: 15px;">${message}</p>
+                </div>
+            `;
+
+            document.getElementById('restartQuizBtn').insertAdjacentHTML('beforebegin', scoreHTML);
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.topic-nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
